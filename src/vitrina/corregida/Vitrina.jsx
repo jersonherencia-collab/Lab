@@ -13,12 +13,15 @@ export default function Vitrina({ productosIniciales }) {
   const [texto, setTexto] = useState("");
 
   function borrar(id) {
-    const posicion = productos.findIndex((producto) => producto.id === id);
-    productos.splice(posicion, 1);
-    setProductos(productos);
+    setProductos(productos.filter((producto) => producto.id !== id));
   }
 
-  const visibles = productos.filter((producto) => producto.nombre.includes(texto.trim()));
+    const buscado = texto.trim().toLowerCase();
+  const visibles = productos.filter(
+    (producto) =>
+      producto.nombre.toLowerCase().includes(buscado) ||
+      producto.descripcion.toLowerCase().includes(buscado),
+  );
 
   return (
     <section aria-labelledby="titulo-vitrina">
